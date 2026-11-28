@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { cn, scrollToId } from "@/lib/utils";
 import { site } from "@/data/site";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 const navItems = [
   { name: "Home", id: "home" },
@@ -65,7 +66,13 @@ export default function Navigation() {
     const updateIndicator = () => {
       const el = linkRefs.current[active];
       if (el) {
-        setIndicator({ left: el.offsetLeft, width: el.offsetWidth, opacity: 1 });
+        // Measure the text, not the padded box: on touch screens .nav-link
+        // gains horizontal padding for a bigger tap area, which would
+        // otherwise make the underline overhang the word.
+        const cs = getComputedStyle(el);
+        const padL = parseFloat(cs.paddingLeft) || 0;
+        const padR = parseFloat(cs.paddingRight) || 0;
+        setIndicator({ left: el.offsetLeft + padL, width: el.offsetWidth - padL - padR, opacity: 1 });
       }
     };
     updateIndicator();
@@ -117,7 +124,7 @@ export default function Navigation() {
             <a
               href="#home"
               onClick={(e) => handleClick(e, "home")}
-              className="font-display font-semibold text-lg text-foreground hover:text-primary transition-colors duration-150"
+              className="inline-flex items-center font-display font-semibold text-lg text-foreground hover:text-primary transition-colors duration-150"
             >
               {site.name}
             </a>
@@ -193,8 +200,8 @@ export default function Navigation() {
           className={cn("md:hidden mobile-menu-collapse", isOpen && "open")}
           inert={!isOpen}
         >
-          <div className="border-t border-border bg-background overflow-hidden">
-            <div className="px-5 py-4 flex flex-col gap-4">
+          <div className="bg-background overflow-hidden">
+            <div className="border-t border-b border-border px-5 py-3 flex flex-col">
               {navItems.map((item) => (
                 <a
                   key={item.name}
@@ -202,13 +209,14 @@ export default function Navigation() {
                   onClick={(e) => handleClick(e, item.id)}
                   aria-current={active === item.id ? "location" : undefined}
                   className={cn(
-                    "text-sm transition-colors duration-150",
+                    "text-sm py-2.5 flex items-center transition-colors duration-150",
                     active === item.id ? "text-primary" : "text-muted-foreground hover:text-primary"
                   )}
                 >
                   {item.name}
                 </a>
               ))}
+              <SocialLinks className="mt-3 pt-3 border-t border-border" />
             </div>
           </div>
         </div>

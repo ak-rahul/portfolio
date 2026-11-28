@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
  *  own heading style. */
 export function SectionHeading({ children }: { children: ReactNode }) {
   return (
-    <Reveal className="mb-12">
+    <Reveal className="mb-10 sm:mb-12">
       <h2 className="font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-[-0.015em]">
         {children}
       </h2>

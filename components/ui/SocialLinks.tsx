@@ -7,26 +7,22 @@ const links = [
   { ...socials.linkedin, Icon: Linkedin },
 ];
 
-/** Icon-only GitHub/LinkedIn row shared by Hero and Footer. */
-export function SocialLinks({
-  iconClassName = "h-5 w-5",
-  className,
-}: {
-  iconClassName?: string;
-  className?: string;
-}) {
+/** GitHub/LinkedIn logo + name links, shared by the Hero and the mobile
+ *  menu. The name sits next to the logo so the links read at a glance
+ *  instead of as two small grey glyphs. */
+export function SocialLinks({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-5", className)}>
+    <div className={cn("flex flex-wrap items-center gap-x-6 gap-y-2", className)}>
       {links.map(({ label, href, Icon }) => (
         <a
           key={label}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={label}
-          className="inline-flex items-center justify-center text-muted-foreground hover:text-primary transition-colors duration-150"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors duration-150"
         >
-          <Icon className={iconClassName} aria-hidden="true" />
+          <Icon className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
+          <span className="link-grow">{label}</span>
         </a>
       ))}
     </div>

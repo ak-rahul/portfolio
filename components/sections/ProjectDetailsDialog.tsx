@@ -16,9 +16,14 @@ import { Project } from "@/types";
 export default function ProjectDetailsDialog({
   project,
   onClose,
+  returnFocusTo,
 }: {
   project: Project | null;
   onClose: () => void;
+  /** The control that opened the dialog. Radix only restores focus on its
+   *  own <DialogTrigger>, and this dialog is opened from plain buttons, so
+   *  without this keyboard focus fell back to the top of the page. */
+  returnFocusTo?: () => HTMLElement | null;
 }) {
   // Keep the last project rendered through the dialog's ~200ms close
   // animation — nulling `project` immediately on close would blank the
@@ -32,7 +37,16 @@ export default function ProjectDetailsDialog({
 
   return (
     <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto rounded-[var(--radius)]">
+      <DialogContent
+        className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto rounded-[var(--radius)]"
+        onCloseAutoFocus={(e) => {
+          const el = returnFocusTo?.();
+          if (el) {
+            e.preventDefault();
+            el.focus();
+          }
+        }}
+      >
         {displayed && (
           <>
             <DialogHeader>

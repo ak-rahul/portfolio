@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { ExternalLink, Github, Package } from "lucide-react";
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
@@ -104,7 +104,7 @@ function ProjectCard({
 }) {
   return (
     <Card className="group/card card-lift h-full flex flex-col">
-      <CardHeader className="pb-0">
+      <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
         <div className="flex items-start gap-3">
           <ProjectIndex index={index} className="pt-1.5" />
           <h3 className="font-display font-semibold text-foreground text-xl sm:text-2xl leading-tight transition-colors duration-200 group-hover/card:text-primary">
@@ -114,7 +114,7 @@ function ProjectCard({
       </CardHeader>
 
       {/* Description + tags */}
-      <CardContent className="flex-1 pt-3">
+      <CardContent className="flex-1 px-5 pt-3 pb-5 sm:px-6 sm:pb-6">
         <p className="text-sm text-muted-foreground leading-relaxed mb-5">
           {project.description}
         </p>
@@ -122,7 +122,7 @@ function ProjectCard({
       </CardContent>
 
       {/* Footer actions */}
-      <CardFooter className="gap-4 pt-4 border-t border-border">
+      <CardFooter className="flex-wrap gap-x-4 gap-y-2 px-5 py-4 sm:px-6 border-t border-border">
         <ProjectActions project={project} onClick={onClick} detailsClassName="ml-auto" />
       </CardFooter>
     </Card>
@@ -159,7 +159,10 @@ export default function Projects() {
   // click, then stays mounted for the rest of the session — see the
   // dynamic() import above.
   const [dialogMounted, setDialogMounted] = useState(false);
+  // Remember which control opened the dialog so focus can go back to it.
+  const openerRef = useRef<HTMLElement | null>(null);
   const openDetails = (project: Project) => {
+    openerRef.current = document.activeElement as HTMLElement | null;
     setDialogMounted(true);
     setSelected(project);
   };
@@ -196,7 +199,11 @@ export default function Projects() {
       </div>
 
       {dialogMounted && (
-        <ProjectDetailsDialog project={selected} onClose={() => setSelected(null)} />
+        <ProjectDetailsDialog
+          project={selected}
+          onClose={() => setSelected(null)}
+          returnFocusTo={() => openerRef.current}
+        />
       )}
     </section>
   );

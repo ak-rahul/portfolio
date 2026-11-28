@@ -189,7 +189,7 @@
    so the padding belongs here rather than repeated in 4 component files. */
 .section-rule {
   border-top: 1px solid var(--color-border);
-  padding-block: 6rem;
+  padding-block: 4.5rem;
 }
 @media (min-width: 640px) {
   .section-rule {
