@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import SmoothScroll from "@/components/layout/SmoothScroll";
 import { personJsonLdString } from "@/lib/structured-data";
 import { site } from "@/data/site";
 
@@ -134,8 +133,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div className="grain-overlay" aria-hidden="true" />
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );

@@ -6,14 +6,14 @@ Personal portfolio site for AK Rahul — AI Developer & Agentic Systems Engineer
 
 - **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) components
-- **Motion**: [Lenis](https://github.com/darkroomengineering/lenis) for inertial smooth scroll, scroll-triggered reveals via `IntersectionObserver`
+- **Motion**: native scrolling, a single fade-in per section via `IntersectionObserver`, no animation libraries
 - **Fonts**: Newsreader (display), IBM Plex Sans (body), IBM Plex Mono (labels), via `next/font/google`
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Language**: TypeScript
 
 ## Design
 
-Warm ivory paper with one deep bottle-green accent and a rare cognac detail color. Newsreader serif display type, IBM Plex Sans body, IBM Plex Mono labels. Hairline 1px rules instead of shadows or pill badges, no decorative canvas backgrounds. Light mode only. Color tokens live in `app/globals.css`; the generated icon and Open Graph images (`app/icon.tsx`, `app/apple-icon.tsx`, `app/opengraph-image.tsx`) carry the same hex values and need updating by hand if the palette changes.
+Warm ivory paper with one deep bottle-green accent and a rare cognac detail color. Newsreader serif display type, IBM Plex Sans body, IBM Plex Mono labels. Hairline 1px rules instead of shadows or pill badges, no decorative backgrounds or effects. Light mode only. Color tokens live in `app/globals.css`; the generated icon and Open Graph images (`app/icon.tsx`, `app/apple-icon.tsx`, `app/opengraph-image.tsx`) carry the same hex values and need updating by hand if the palette changes.
 
 ## Getting started
 

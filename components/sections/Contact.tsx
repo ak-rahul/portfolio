@@ -1,68 +1,45 @@
-import { Github, Linkedin, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { Card } from "@/components/ui/card";
+import { SectionHeading, Ledger, LedgerRow, RowTitle, RowText } from "@/components/ui/Section";
 import { socials } from "@/data/site";
 
-const contactMethods = [
-  {
-    ...socials.github,
-    icon: <Github className="h-5 w-5" aria-hidden="true" />,
-    description: "Follow my open-source work",
-  },
-  {
-    ...socials.linkedin,
-    icon: <Linkedin className="h-5 w-5" aria-hidden="true" />,
-    description: "Let's connect professionally",
-  },
+const contactLinks = [
+  { ...socials.github, note: "Code for every project on this page" },
+  { ...socials.linkedin, note: "Work history and messages" },
 ];
 
 export default function Contact() {
   return (
     <section id="contact" className="px-5 sm:px-8 section-rule">
       <div className="max-w-6xl mx-auto">
-        <Reveal className="mb-4">
-          <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl">
-            Get In Touch
-          </h2>
-          <span className="rule-draw" aria-hidden="true" />
-        </Reveal>
-        <p className="text-muted-foreground text-lg leading-relaxed max-w-xl mb-12">
-          I&apos;m always open to discussing new projects, collaborations, or
-          just interesting AI conversations. Reach out on any platform below.
-        </p>
+        <SectionHeading>Get in touch</SectionHeading>
 
-        <Reveal className="grid sm:grid-cols-2 gap-5 max-w-2xl">
-          {contactMethods.map((method) => (
-            <a
-              key={method.label}
-              href={method.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block"
+        <Reveal>
+          <p className="text-lg leading-relaxed max-w-2xl mb-12">
+            Questions about a project, a role, or something you&apos;re building?
+            Message me on GitHub or LinkedIn. I&apos;m open to full-time roles,
+            freelance work and collaborations.
+          </p>
+        </Reveal>
+
+        <Ledger>
+          {contactLinks.map((link) => (
+            <LedgerRow
+              key={link.label}
+              href={link.href}
+              label={link.label}
+              aside={
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-5 w-5 text-muted-foreground transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/row:text-primary group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5"
+                />
+              }
             >
-              <Card className="card-lift p-6 h-full">
-                <div className="flex items-start justify-between mb-4 text-foreground group-hover:text-primary transition-colors duration-150">
-                  {method.icon}
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150" />
-                </div>
-
-                <h3 className="font-display font-semibold text-foreground text-lg mb-1 group-hover:text-primary transition-colors duration-150">
-                  {method.label}
-                </h3>
-                <p className="font-mono text-sm text-muted-foreground mb-2">
-                  {method.handle}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {method.description}
-                </p>
-              </Card>
-            </a>
+              <RowTitle>{link.handle}</RowTitle>
+              <RowText>{link.note}</RowText>
+            </LedgerRow>
           ))}
-        </Reveal>
-
-        <p className="mono-label text-muted-foreground mt-14">
-          Open to freelance, collaborations, and full-time opportunities.
-        </p>
+        </Ledger>
       </div>
     </section>
   );

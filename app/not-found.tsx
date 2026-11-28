@@ -13,7 +13,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="underline-link font-mono text-xs uppercase tracking-[0.08em] text-foreground"
+          className="underline-link text-sm font-medium text-foreground"
         >
           Back to home
         </Link>

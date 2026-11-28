@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -9,38 +8,16 @@ import { site } from "@/data/site";
 import { credentials } from "@/data/about";
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const washRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const section = sectionRef.current;
-    const wash = washRef.current;
-    if (!section || !wash) return;
-
-    const handleMove = (e: MouseEvent) => {
-      const rect = section.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      wash.style.setProperty("--wash-x", `${x * -18}px`);
-      wash.style.setProperty("--wash-y", `${y * -18}px`);
-    };
-    section.addEventListener("mousemove", handleMove);
-    return () => section.removeEventListener("mousemove", handleMove);
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="home"
       className="px-5 sm:px-8 pt-32 pb-24 md:pt-44 md:pb-32"
     >
-      <div ref={washRef} className="ambient-wash" aria-hidden="true" />
       <div className="max-w-6xl mx-auto hero-fade-in">
         {/* Eyebrow */}
         <div className="flex items-center gap-2.5 mb-6">
-          <span className="bullet-square pulse-dot" aria-hidden="true" />
-          <span className="mono-label text-primary">{site.availability}</span>
+          <span className="bullet-square" aria-hidden="true" />
+          <span className="text-sm font-medium text-primary">{site.availability}</span>
         </div>
 
         {/* Asymmetric grid: name/role left, description right */}
@@ -61,11 +38,10 @@ export default function Hero() {
 
           <div className="md:col-span-5 border-l border-border pl-6 md:pt-3">
             <p className="text-lg leading-relaxed">
-              I build intelligent multi-agent systems that solve complex
-              problems. Specializing in{" "}
+              I build multi-agent AI systems in Python, mostly with{" "}
               <span className="text-primary font-medium">LangChain</span>,{" "}
-              <span className="text-primary font-medium">RAG</span>, and
-              scalable agentic architecture.
+              <span className="text-primary font-medium">LangGraph</span> and{" "}
+              <span className="text-primary font-medium">RAG</span>.
             </p>
 
             {/* CTAs — flex-wrap (not a flex-col/sm:flex-row swap) so this
@@ -80,17 +56,17 @@ export default function Hero() {
             <div className="flex flex-wrap gap-3 mt-8">
               <Button
                 onClick={() => scrollToId("projects")}
-                className="group rounded-[var(--radius)] font-mono text-xs uppercase tracking-[0.08em] h-11 px-6"
+                className="group rounded-[var(--radius)] text-sm font-medium h-11 px-6"
               >
-                View My Work
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                View my work
+                <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Button>
               <Button
                 variant="outline"
                 onClick={() => scrollToId("contact")}
-                className="rounded-[var(--radius)] font-mono text-xs uppercase tracking-[0.08em] h-11 px-6"
+                className="rounded-[var(--radius)] text-sm font-medium h-11 px-6"
               >
-                Get In Touch
+                Get in touch
               </Button>
             </div>
 

@@ -4,11 +4,10 @@
 export const site = {
   url: "https://ak-rahul.vercel.app",
   name: "AK Rahul",
-  handle: "ak-rahul",
   role: "AI Developer & Agentic Systems Engineer",
   title: "AK Rahul — AI Developer & Agentic Systems Engineer",
   description:
-    "Full-Stack AI Developer specializing in multi-agent architectures, LangChain, RAG systems, and production-grade agentic applications. Certified Agentic AI Developer by Ready Tensor.",
+    "Full-Stack AI Developer building multi-agent systems with LangChain, LangGraph and RAG. Certified Agentic AI Developer (Ready Tensor).",
   /** Hero + OG image eyebrow. */
   availability: "Available for new projects",
 } as const;

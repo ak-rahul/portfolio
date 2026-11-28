@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { cn, scrollToId } from "@/lib/utils";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { site } from "@/data/site";
 
 const navItems = [
   { name: "Home", id: "home" },
@@ -19,12 +19,16 @@ export default function Navigation() {
   const [active, setActive] = useState("home");
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [indicator, setIndicator] = useState({ left: 0, width: 0, opacity: 0 });
+  // Soft highlight that glides to the hovered link (mouse only, see
+  // .nav-hover). Padded 12px either side of the link's own box.
+  const [hover, setHover] = useState({ left: 0, width: 0, visible: false });
+  const showHover = (el: HTMLAnchorElement) =>
+    setHover({ left: el.offsetLeft - 12, width: el.offsetWidth + 24, visible: true });
 
   useEffect(() => {
     // Honor a direct link to a section (e.g. sharing `/#projects`) instead
     // of silently discarding the hash — scrollToId applies the same nav-
-    // height offset as an in-app click. Deferred a frame so SmoothScroll's
-    // Lenis instance (mounted as a sibling effect) has a chance to be ready.
+    // height offset as an in-app click. Deferred until after layout.
     const hash = window.location.hash.slice(1);
     if (hash && navItems.some((item) => item.id === hash)) {
       requestAnimationFrame(() => requestAnimationFrame(() => scrollToId(hash)));
@@ -98,29 +102,40 @@ export default function Navigation() {
 
   return (
     <>
-      <ScrollProgress />
       <nav
         aria-label="Primary"
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-200",
+          "fixed top-0 left-0 right-0 z-50 bg-background transition-[border-color] duration-200",
           scrolled
-            ? "border-b border-border bg-background/85 backdrop-blur-md"
-            : "border-b border-transparent bg-background"
+            ? "border-b border-border"
+            : "border-b border-transparent"
         )}
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="flex items-center justify-between h-16">
+        <div className="px-5 sm:px-8">
+          <div className="max-w-6xl mx-auto flex items-center justify-between h-16">
             {/* Wordmark */}
             <a
               href="#home"
               onClick={(e) => handleClick(e, "home")}
-              className="font-mono text-sm font-medium tracking-[0.12em] uppercase text-foreground hover:text-primary transition-colors duration-150"
+              className="font-display font-semibold text-lg text-foreground hover:text-primary transition-colors duration-150"
             >
-              ak-rahul
+              {site.name}
             </a>
 
             {/* Desktop nav */}
-            <div className="hidden md:flex items-center gap-8 relative">
+            <div
+              className="hidden md:flex items-center gap-8 relative isolate"
+              onMouseLeave={() => setHover((h) => ({ ...h, visible: false }))}
+            >
+              <span
+                className="nav-hover"
+                style={{
+                  transform: `translateX(${hover.left}px)`,
+                  width: hover.width,
+                  opacity: hover.visible ? 1 : 0,
+                }}
+                aria-hidden="true"
+              />
               {navItems.map((item) => (
                 <a
                   key={item.name}
@@ -129,9 +144,10 @@ export default function Navigation() {
                   }}
                   href={`#${item.id}`}
                   onClick={(e) => handleClick(e, item.id)}
+                  onMouseEnter={(e) => showHover(e.currentTarget)}
                   aria-current={active === item.id ? "location" : undefined}
                   className={cn(
-                    "nav-link font-mono text-xs tracking-[0.1em] uppercase pb-0.5 transition-colors duration-150",
+                    "nav-link text-sm pb-0.5 transition-colors duration-150",
                     active === item.id
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"
@@ -186,7 +202,7 @@ export default function Navigation() {
                   onClick={(e) => handleClick(e, item.id)}
                   aria-current={active === item.id ? "location" : undefined}
                   className={cn(
-                    "font-mono text-xs tracking-[0.1em] uppercase transition-colors duration-150",
+                    "text-sm transition-colors duration-150",
                     active === item.id ? "text-primary" : "text-muted-foreground hover:text-primary"
                   )}
                 >

@@ -8,8 +8,12 @@ export const skillCategories = [
     skills: ["LangChain", "LangGraph", "OpenAI API", "Google Gemini", "Groq API"],
   },
   {
+    name: "Machine Learning",
+    skills: ["PyTorch", "HuggingFace Transformers", "Scikit-learn", "XGBoost", "LightGBM"],
+  },
+  {
     name: "Web Technologies",
-    skills: ["Next.js", "React", "Streamlit", "FastAPI"],
+    skills: ["Next.js", "React", "FastAPI", "Streamlit", "Gradio"],
   },
   {
     name: "DevOps & Cloud",
@@ -32,5 +36,4 @@ export const otherTools = [
   "pytest",
   "Pandas",
   "NumPy",
-  "Scikit-learn",
 ];
