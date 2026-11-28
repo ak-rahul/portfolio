@@ -38,7 +38,7 @@ npx tsc --noEmit # Type check
 
 ## Deployment
 
-Deploys to [Vercel](https://vercel.com/) with zero extra configuration — push to `main` and Vercel builds and deploys automatically. `.github/workflows/ci.yml` runs lint, typecheck, and build on every push/PR to `main`/`dev` as a separate check; it doesn't deploy anything.
+Deploys to [Vercel](https://vercel.com/) with zero extra configuration — push to `main` and Vercel builds and deploys automatically. `.github/workflows/ci.yml` runs lint, typecheck, and build on pushes to `main` and on pull requests targeting `main`, as a separate check; it doesn't deploy anything.
 
 ## Content
 

@@ -24,7 +24,7 @@ export function SocialLinks({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="text-muted-foreground hover:text-primary transition-colors duration-150"
+          className="inline-flex items-center justify-center text-muted-foreground hover:text-primary transition-colors duration-150"
         >
           <Icon className={iconClassName} aria-hidden="true" />
         </a>

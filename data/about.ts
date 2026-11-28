@@ -25,10 +25,3 @@ export const stats = [
   { value: projects.length, suffix: "", label: "Projects" },
   { value: 245, suffix: "+", label: "Daily PyPI downloads" },
 ];
-
-/** Credentials line in the Hero. */
-export const credentials = [
-  "Certified Agentic AI Developer",
-  "Google Data Analytics Professional",
-  "PyPI Publisher",
-];

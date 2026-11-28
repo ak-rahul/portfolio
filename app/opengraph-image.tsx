@@ -6,7 +6,7 @@ export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const EYEBROW_TEXT = "AVAILABLE FOR NEW PROJECTS";
+const EYEBROW_TEXT = site.availability.toUpperCase();
 
 export default async function Image() {
   const name = site.name;

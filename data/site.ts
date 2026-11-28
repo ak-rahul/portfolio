@@ -9,7 +9,8 @@ export const site = {
   title: "AK Rahul — AI Developer & Agentic Systems Engineer",
   description:
     "Full-Stack AI Developer specializing in multi-agent architectures, LangChain, RAG systems, and production-grade agentic applications. Certified Agentic AI Developer by Ready Tensor.",
-  twitter: "@ak_rahul",
+  /** Hero + OG eyebrow. Be specific about what you're looking for. */
+  availability: "Open to AI engineering roles",
 } as const;
 
 export const socials = {

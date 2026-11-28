@@ -11,6 +11,7 @@ export const projects = [
     tech: ["Python", "NumPy", "Matplotlib", "PyPI", "Docker"],
     github: "https://github.com/ak-rahul/optimization-benchmarks",
     pypi: "https://pypi.org/project/optimization-benchmarks/",
+    pipeline: ["20+ test functions", "Your optimizer", "Performance metrics", "Visual reports"],
     featured: true,
   },
   {
@@ -20,6 +21,7 @@ export const projects = [
     longDescription: "Dockerized Streamlit application that analyzes GitHub repositories using AI. Leverages LangChain for intelligent code analysis, RAG for context-aware insights, and provides comprehensive repository documentation.",
     tech: ["Python", "LangChain", "Streamlit", "Docker", "RAG"],
     github: "https://github.com/ak-rahul/drrepo",
+    pipeline: ["GitHub repo", "Chunk & embed", "Vector store", "LangChain RAG", "Repo insights"],
     featured: true,
   },
   {
