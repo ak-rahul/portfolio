@@ -1,33 +1,14 @@
-import { projects } from "@/data/projects";
+import { highlights, stats } from "@/data/about";
 import { Reveal } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
-
-const highlights = [
-  {
-    title: "Multi-Agent Systems",
-    description:
-      "Expert in building collaborative AI agents using LangGraph and LangChain",
-  },
-  {
-    title: "PyPI Publisher",
-    description:
-      "Published optimization-benchmarks with 245+ daily downloads",
-  },
-  {
-    title: "Certified Agentic AI Developer",
-    description: "Certified by Ready Tensor",
-  },
-  {
-    title: "Google Data Analytics Professional",
-    description: "Certified by Coursera",
-  },
-];
 
 export default function About() {
   return (
     <section id="about" className="px-5 sm:px-8 section-rule">
       <div className="max-w-6xl mx-auto">
-        <p className="mono-label text-muted-foreground mb-8">About</p>
+        {/* Real h2 (styled as the small eyebrow) so the page's heading
+            outline stays h1 → h2 → h3 here like every other section. */}
+        <h2 className="mono-label leading-normal text-muted-foreground mb-8">About</h2>
 
         <Reveal>
         <div className="grid md:grid-cols-12 gap-8 md:gap-10">
@@ -57,22 +38,16 @@ export default function About() {
 
           {/* Stats */}
           <div className="md:col-span-4 flex flex-row md:flex-col gap-10 md:gap-12 md:border-l md:border-border md:pl-8">
-            <div>
-              <div className="font-display font-semibold text-6xl sm:text-7xl leading-none tabular-nums tracking-tight">
-                <CountUp end={projects.length} />
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <div className="font-display font-semibold text-6xl sm:text-7xl leading-none tabular-nums tracking-tight">
+                  <CountUp end={stat.value} suffix={stat.suffix} />
+                </div>
+                <div className="mono-label text-muted-foreground mt-3">
+                  {stat.label}
+                </div>
               </div>
-              <div className="mono-label text-muted-foreground mt-3">
-                Projects
-              </div>
-            </div>
-            <div>
-              <div className="font-display font-semibold text-6xl sm:text-7xl leading-none tabular-nums tracking-tight">
-                <CountUp end={100} suffix="%" />
-              </div>
-              <div className="mono-label text-muted-foreground mt-3">
-                Open Source
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 

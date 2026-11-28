@@ -1,7 +1,9 @@
 "use client";
 
-import { Github, Linkedin, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { scrollToTop } from "@/lib/utils";
+import { site } from "@/data/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -13,41 +15,26 @@ export default function Footer() {
           {/* Left: brand & copy */}
           <div className="text-center md:text-left">
             <p className="font-mono text-xs tracking-[0.12em] uppercase text-foreground mb-1">
-              ak-rahul
+              {site.handle}
             </p>
             <p className="font-mono text-[11px] text-muted-foreground">
-              © {year} AK Rahul. Built with Next.js, TypeScript &amp; Tailwind CSS.
+              © {year} {site.name}. Built with Next.js, TypeScript &amp; Tailwind CSS.
             </p>
           </div>
 
           {/* Right: socials + back to top */}
           <div className="flex items-center gap-5">
-            <a
-              href="https://github.com/ak-rahul"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="text-muted-foreground hover:text-primary transition-colors duration-150"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ak-rahul"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-muted-foreground hover:text-primary transition-colors duration-150"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
+            <SocialLinks iconClassName="h-4 w-4" />
 
-            <div className="w-px h-4 bg-border" />
+            <div className="w-px h-4 bg-border" aria-hidden="true" />
 
             <button
+              type="button"
               onClick={scrollToTop}
+              aria-label="Back to top"
               className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground hover:text-primary hover:-translate-y-0.5 transition-all duration-150"
             >
-              <ArrowUp className="h-3 w-3" />
+              <ArrowUp className="h-3 w-3" aria-hidden="true" />
               Top
             </button>
           </div>

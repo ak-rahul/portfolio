@@ -1,43 +1,58 @@
-import type { Metadata } from "next";
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { personJsonLdString } from "@/lib/structured-data";
+import { site } from "@/data/site";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
+// Self-hosted (app/fonts/, SIL OFL; Latin subset from Fontsource) instead
+// of next/font/google, so dev and build never depend on reaching
+// fonts.googleapis.com. A flaky connection used to drop every face to the
+// fallback font for the whole dev session.
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/newsreader-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/newsreader-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/newsreader-latin-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/newsreader-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/newsreader-latin-700-italic.woff2", weight: "700", style: "italic" },
+  ],
   variable: "--font-newsreader",
   display: "swap",
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+  fallback: ["Georgia", "serif"],
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+const ibmPlexSans = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/ibm-plex-sans-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-ibm-plex-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  fallback: ["Segoe UI", "Helvetica", "Arial", "sans-serif"],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-ibm-plex-mono",
   display: "swap",
-  weight: ["400", "500", "600"],
+  fallback: ["SFMono-Regular", "Consolas", "monospace"],
 });
 
-const siteUrl = "https://ak-rahul.vercel.app";
-const siteTitle = "AK Rahul — AI Developer & Agentic Systems Engineer";
-const siteDescription =
-  "Full-Stack AI Developer specializing in multi-agent architectures, LangChain, RAG systems, and production-grade agentic applications. Certified Agentic AI Developer by Ready Tensor.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(site.url),
   title: {
-    default: siteTitle,
-    template: "%s | AK Rahul",
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
-  description: siteDescription,
+  description: site.description,
   keywords: [
     "AI Developer",
     "Agentic AI",
@@ -52,8 +67,8 @@ export const metadata: Metadata = {
     "OpenAI",
     "HuggingFace",
   ],
-  authors: [{ name: "AK Rahul", url: siteUrl }],
-  creator: "AK Rahul",
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
   robots: {
     index: true,
     follow: true,
@@ -62,25 +77,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
-    siteName: "AK Rahul Portfolio",
-    title: siteTitle,
-    description: siteDescription,
+    url: site.url,
+    siteName: `${site.name} Portfolio`,
+    title: site.title,
+    description: site.description,
     // Image comes from app/opengraph-image.tsx (generated at build time) —
     // Next.js injects it automatically, don't also list a static file here.
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-    creator: "@ak_rahul",
+    title: site.title,
+    description: site.description,
+    creator: site.twitter,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: site.url,
   },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -112,8 +127,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           // Static, developer-authored string from lib/structured-data.ts —
-          // no user input reaches this. Its CSP script-src hash in
-          // next.config.ts is computed from this exact same string.
+          // no user input reaches this.
           dangerouslySetInnerHTML={{ __html: personJsonLdString }}
         />
       </head>

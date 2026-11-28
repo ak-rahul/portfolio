@@ -1,3 +1,7 @@
+import type { Project } from "@/types";
+
+/** Order here is display order. `featured: true` puts a project in the two
+ *  large spotlight cards; everything else goes in the compact "More Work" list. */
 export const projects = [
   {
     id: 1,
@@ -25,7 +29,7 @@ export const projects = [
     longDescription: "A scalable platform for managing educational campus (or enterprise) networks. Features user management, resource monitoring, and cloud-based administration tools for streamlined campus operations.",
     tech: ["React", "Node.js", "Cloud Services", "REST APIs"],
     github: "https://github.com/ak-rahul/CloudCampus",
-    featured: true,
+    featured: false,
   },
   {
     id: 4,
@@ -34,7 +38,7 @@ export const projects = [
     longDescription: "A feature-rich Kanban board application built with React and TypeScript. Includes drag-and-drop task management, column customization, dark mode support, and local storage persistence for a seamless project management experience.",
     tech: ["React", "TypeScript", "Tailwind CSS", "DnD Kit", "Vite"],
     github: "https://github.com/ak-rahul/kanban-task-manager",
-    featured: true,
+    featured: false,
   },
   {
     id: 5,
@@ -43,7 +47,7 @@ export const projects = [
     longDescription: "Machine learning application that predicts mandi (market) prices for agricultural commodities. Analyzes historical data and market trends to provide accurate price forecasts, helping farmers and traders make informed decisions.",
     tech: ["Python", "Scikit-learn", "Pandas", "Streamlit", "Matplotlib"],
     github: "https://github.com/ak-rahul/KrishiSight",
-    featured: true,
+    featured: false,
   },
   {
     id: 6,
@@ -52,7 +56,7 @@ export const projects = [
     longDescription: "Desktop application for hiding encrypted text and data within images. Implements LSB (Least Significant Bit) algorithms and AES encryption to ensure secure and undetectable data transmission.",
     tech: ["Python", "PyQt6", "Cryptography", "Image Processing"],
     github: "https://github.com/ak-rahul/Steganography-Project",
-    featured: true,
+    featured: false,
   },
   {
     id: 7,
@@ -61,7 +65,7 @@ export const projects = [
     longDescription: "A machine learning pipeline for context-aware sarcasm detection. Trained on Reddit SARC data using RoBERTa and deployed as an interactive dashboard on HuggingFace Spaces. Features include comprehensive evaluation metrics and LIME explainability.",
     tech: ["Python", "RoBERTa", "HuggingFace", "PyTorch", "Streamlit"],
     github: "https://github.com/ak-rahul/totally-not-sarcastic",
-    featured: true,
+    featured: false,
   },
   {
     id: 8,
@@ -70,7 +74,7 @@ export const projects = [
     longDescription: "A comprehensive simulation platform designed to model and optimize vehicle service center operations. Features both a command-line interface and an interactive web dashboard to visualize advanced queueing and resource allocation metrics.",
     tech: ["Python", "Simulation", "Web Dashboard", "Data Analytics", "CLI"],
     github: "https://github.com/ak-rahul/vehicle-service-sim",
-    featured: true,
+    featured: false,
   },
   {
     id: 9,
@@ -78,9 +82,8 @@ export const projects = [
     description: "AI-powered automotive diagnostics and multi-model analysis platform",
     longDescription:
       "A production-oriented AI diagnostic platform designed for automotive troubleshooting and intelligent issue analysis. Features a multi-model AI routing system, FastAPI backend services, real-time diagnostics workflows, and modular architecture for scalable integrations. Includes Dockerized deployment, API orchestration, and extensible agent-based processing pipelines.",
-    tech: [
-      "Python", "FastAPI", "AI Agents", "LLMs", "REST APIs","Streamlit"],
+    tech: ["Python", "FastAPI", "AI Agents", "LLMs", "REST APIs", "Streamlit"],
     github: "https://github.com/ak-rahul/aeo-diagnostic",
-    featured: true,
+    featured: false,
   },
-];
+] satisfies Project[];

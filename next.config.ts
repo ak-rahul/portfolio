@@ -43,7 +43,15 @@ const nextConfig: NextConfig = {
       headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "X-Frame-Options", value: "DENY" },
-        { key: "X-XSS-Protection", value: "1; mode=block" },
+        // "0" disables legacy browsers' XSS auditor, which could itself be
+        // abused to selectively block scripts; CSP is the real protection.
+        // OWASP recommends 0 over the old "1; mode=block".
+        { key: "X-XSS-Protection", value: "0" },
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains",
+        },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         {
           key: "Permissions-Policy",

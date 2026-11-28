@@ -1,11 +1,11 @@
 import { MetadataRoute } from "next";
+import { site } from "@/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AK Rahul — AI Developer & Agentic Systems Engineer",
-    short_name: "AK Rahul",
-    description:
-      "Full-Stack AI Developer specializing in multi-agent architectures, LangChain, RAG systems, and production-grade agentic applications.",
+    name: site.title,
+    short_name: site.name,
+    description: site.description,
     start_url: "/",
     display: "standalone",
     background_color: "#F6F2E7",

@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Github, Linkedin, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { scrollToId } from "@/lib/utils";
-
-const certifications = [
-  "Certified Agentic AI Developer",
-  "Google Data Analytics Professional",
-  "PyPI Publisher",
-];
+import { site } from "@/data/site";
+import { credentials } from "@/data/about";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,11 +52,13 @@ export default function Hero() {
               className="font-display font-semibold tracking-tight leading-[0.98]"
               style={{ fontSize: "clamp(3rem, 7.5vw, 6.5rem)" }}
             >
-              AK Rahul
+              {site.name}
             </h1>
-            <h2 className="font-display italic font-medium text-2xl sm:text-3xl md:text-4xl mt-4 text-muted-foreground">
-              AI Developer &amp; Agentic Systems Engineer
-            </h2>
+            {/* A tagline, not a section heading — <p>, so the first h2 on
+                the page is a real section (About). */}
+            <p className="font-display italic font-medium text-2xl sm:text-3xl md:text-4xl leading-[1.1] tracking-[-0.01em] mt-4 text-muted-foreground">
+              {site.role}
+            </p>
           </div>
 
           <div className="md:col-span-5 border-l border-border pl-6 md:pt-3">
@@ -97,31 +96,11 @@ export default function Hero() {
               </Button>
             </div>
 
-            {/* Social links */}
-            <div className="flex items-center gap-5 mt-8">
-              <a
-                href="https://github.com/ak-rahul"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-muted-foreground hover:text-primary transition-colors duration-150"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/ak-rahul"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-muted-foreground hover:text-primary transition-colors duration-150"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-            </div>
+            <SocialLinks className="mt-8" />
 
-            {/* Certifications */}
+            {/* Credentials */}
             <div className="chip-row mt-8 font-mono text-[11px] tracking-wide text-muted-foreground">
-              {certifications.map((cert) => (
+              {credentials.map((cert) => (
                 <span key={cert} className="chip-dot">
                   {cert}
                 </span>

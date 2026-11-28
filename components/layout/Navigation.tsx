@@ -69,6 +69,24 @@ export default function Navigation() {
     return () => window.removeEventListener("resize", updateIndicator);
   }, [active]);
 
+  // Close the mobile menu on Escape, and when the viewport grows past the
+  // md breakpoint (where the menu is hidden but would otherwise stay "open"
+  // and reappear on the next shrink).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onMq = (e: MediaQueryListEvent) => e.matches && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [isOpen]);
+
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
       e.preventDefault();
@@ -82,6 +100,7 @@ export default function Navigation() {
     <>
       <ScrollProgress />
       <nav
+        aria-label="Primary"
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-200",
           scrolled
@@ -110,6 +129,7 @@ export default function Navigation() {
                   }}
                   href={`#${item.id}`}
                   onClick={(e) => handleClick(e, item.id)}
+                  aria-current={active === item.id ? "location" : undefined}
                   className={cn(
                     "nav-link font-mono text-xs tracking-[0.1em] uppercase pb-0.5 transition-colors duration-150",
                     active === item.id
@@ -132,13 +152,18 @@ export default function Navigation() {
 
             {/* Mobile toggle */}
             <button
+              type="button"
               className="md:hidden text-foreground p-2 -mr-2"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((open) => !open)}
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
             >
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {isOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -159,6 +184,7 @@ export default function Navigation() {
                   key={item.name}
                   href={`#${item.id}`}
                   onClick={(e) => handleClick(e, item.id)}
+                  aria-current={active === item.id ? "location" : undefined}
                   className={cn(
                     "font-mono text-xs tracking-[0.1em] uppercase transition-colors duration-150",
                     active === item.id ? "text-primary" : "text-muted-foreground hover:text-primary"

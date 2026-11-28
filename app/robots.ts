@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { site } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://ak-rahul.vercel.app/sitemap.xml",
-    host: "https://ak-rahul.vercel.app",
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
   };
 }

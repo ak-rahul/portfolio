@@ -1,21 +1,18 @@
 import { Github, Linkedin, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Card } from "@/components/ui/card";
+import { socials } from "@/data/site";
 
 const contactMethods = [
   {
-    icon: <Github className="h-5 w-5" />,
-    title: "GitHub",
-    handle: "@ak-rahul",
+    ...socials.github,
+    icon: <Github className="h-5 w-5" aria-hidden="true" />,
     description: "Follow my open-source work",
-    href: "https://github.com/ak-rahul",
   },
   {
-    icon: <Linkedin className="h-5 w-5" />,
-    title: "LinkedIn",
-    handle: "ak-rahul",
+    ...socials.linkedin,
+    icon: <Linkedin className="h-5 w-5" aria-hidden="true" />,
     description: "Let's connect professionally",
-    href: "https://www.linkedin.com/in/ak-rahul",
   },
 ];
 
@@ -37,7 +34,7 @@ export default function Contact() {
         <Reveal className="grid sm:grid-cols-2 gap-5 max-w-2xl">
           {contactMethods.map((method) => (
             <a
-              key={method.title}
+              key={method.label}
               href={method.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -46,11 +43,11 @@ export default function Contact() {
               <Card className="card-lift p-6 h-full">
                 <div className="flex items-start justify-between mb-4 text-foreground group-hover:text-primary transition-colors duration-150">
                   {method.icon}
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150" />
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150" />
                 </div>
 
                 <h3 className="font-display font-semibold text-foreground text-lg mb-1 group-hover:text-primary transition-colors duration-150">
-                  {method.title}
+                  {method.label}
                 </h3>
                 <p className="font-mono text-sm text-muted-foreground mb-2">
                   {method.handle}

@@ -20,3 +20,17 @@ export const skillCategories = [
     skills: ["MongoDB", "Supabase", "Firebase", "Vector DBs"],
   },
 ];
+
+/** Tools listed in the one-line "Also proficient in" note under the grid. */
+export const otherTools = [
+  "Jupyter Notebooks",
+  "Kaggle",
+  "Google Colab",
+  "PowerShell",
+  "Bash",
+  "YAML",
+  "pytest",
+  "Pandas",
+  "NumPy",
+  "Scikit-learn",
+];

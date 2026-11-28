@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Github, Package } from "lucide-react";
+import { ExternalLink, Github, Package } from "lucide-react";
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/Reveal";
+import { TechTags } from "@/components/ui/TechTags";
 import { projects } from "@/data/projects";
 import { Project } from "@/types";
 import { cn } from "@/lib/utils";
@@ -19,18 +20,6 @@ function ProjectIndex({ index, className }: { index: number; className?: string 
     <span className={cn("mono-label text-muted-foreground", className)}>
       {String(index).padStart(2, "0")}
     </span>
-  );
-}
-
-function TechTags({ tech, className }: { tech: string[]; className?: string }) {
-  return (
-    <div className={cn("flex flex-wrap gap-x-3 gap-y-2", className)}>
-      {tech.map((t) => (
-        <span key={t} className="tag-underline">
-          {t}
-        </span>
-      ))}
-    </div>
   );
 }
 
@@ -52,25 +41,38 @@ function ProjectActions({
         href={project.github}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={(e) => e.stopPropagation()}
+        aria-label={`${project.title} source code on GitHub`}
         className={actionLinkClass}
       >
-        <Github className="h-3.5 w-3.5" />
+        <Github className="h-3.5 w-3.5" aria-hidden="true" />
         Code
       </a>
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} live demo`}
+          className={actionLinkClass}
+        >
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          Live
+        </a>
+      )}
       {project.pypi && (
         <a
           href={project.pypi}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
+          aria-label={`${project.title} on PyPI`}
           className={actionLinkClass}
         >
-          <Package className="h-3.5 w-3.5" />
+          <Package className="h-3.5 w-3.5" aria-hidden="true" />
           PyPI
         </a>
       )}
       <button
+        type="button"
         onClick={onClick}
         className={cn(
           "group text-xs font-medium text-muted-foreground hover:text-primary transition-colors duration-150",
@@ -79,7 +81,7 @@ function ProjectActions({
         aria-label={`View details for ${project.title}`}
       >
         Details{" "}
-        <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+        <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">
           &rarr;
         </span>
       </button>
@@ -164,8 +166,8 @@ function ProjectRow({
   );
 }
 
-const spotlight = projects.slice(0, 2);
-const rest = projects.slice(2);
+const spotlight = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -188,7 +190,7 @@ export default function Projects() {
           <span className="rule-draw" aria-hidden="true" />
         </Reveal>
 
-        {/* Spotlight: the two most substantial projects */}
+        {/* Spotlight: projects marked `featured` in data/projects.ts */}
         <Reveal className="grid sm:grid-cols-2 gap-5">
           {spotlight.map((project, i) => (
             <ProjectCard

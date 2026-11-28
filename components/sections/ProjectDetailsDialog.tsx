@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Github, Package } from "lucide-react";
+import { ExternalLink, Github, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { TechTags } from "@/components/ui/TechTags";
 import {
   Dialog,
   DialogContent,
@@ -50,33 +50,31 @@ export default function ProjectDetailsDialog({
               </p>
 
               <div>
-                <h4 className="mono-label text-muted-foreground mb-3">
+                <h3 className="mono-label leading-normal text-muted-foreground mb-3">
                   Technologies Used
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {displayed.tech.map((tech: string) => (
-                    <Badge
-                      key={tech}
-                      variant="outline"
-                      className="rounded-[var(--radius)] text-xs"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+                </h3>
+                <TechTags tech={displayed.tech} />
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button asChild className="rounded-[var(--radius)]">
                   <a href={displayed.github} target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4 mr-2" />
+                    <Github className="h-4 w-4 mr-2" aria-hidden="true" />
                     View on GitHub
                   </a>
                 </Button>
+                {displayed.demo && (
+                  <Button variant="outline" asChild className="rounded-[var(--radius)]">
+                    <a href={displayed.demo} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="h-4 w-4 mr-2" aria-hidden="true" />
+                      Live Demo
+                    </a>
+                  </Button>
+                )}
                 {displayed.pypi && (
                   <Button variant="outline" asChild className="rounded-[var(--radius)]">
                     <a href={displayed.pypi} target="_blank" rel="noopener noreferrer">
-                      <Package className="h-4 w-4 mr-2" />
+                      <Package className="h-4 w-4 mr-2" aria-hidden="true" />
                       PyPI Package
                     </a>
                   </Button>

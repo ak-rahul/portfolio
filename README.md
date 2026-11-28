@@ -13,7 +13,7 @@ Personal portfolio site for AK Rahul — AI Developer & Agentic Systems Engineer
 
 ## Design
 
-Warm stone/parchment palette with a single deep ink-teal accent, hairline-rule layout, no decorative canvas backgrounds. Light mode only. See [CLAUDE.md](./CLAUDE.md) for the full design rationale and architecture notes.
+Warm ivory paper with one deep bottle-green accent and a rare cognac detail color. Newsreader serif display type, IBM Plex Sans body, IBM Plex Mono labels. Hairline 1px rules instead of shadows or pill badges, no decorative canvas backgrounds. Light mode only. Color tokens live in `app/globals.css`; the generated icon and Open Graph images (`app/icon.tsx`, `app/apple-icon.tsx`, `app/opengraph-image.tsx`) carry the same hex values and need updating by hand if the palette changes.
 
 ## Getting started
 
@@ -42,4 +42,9 @@ Deploys to [Vercel](https://vercel.com/) with zero extra configuration — push 
 
 ## Content
 
-Project list and skill categories live in `data/projects.ts` and `data/skills.ts` as plain typed arrays — update those files, not the section components, to change what's displayed.
+All displayed content lives in `data/`. Update these files, not the section components:
+
+- `data/site.ts`: site URL, name, role, description and social links (also feeds metadata, sitemap, robots, manifest and JSON-LD)
+- `data/projects.ts`: projects in display order. `featured: true` puts a project in the two large spotlight cards; add `demo` or `pypi` URLs to show those links
+- `data/skills.ts`: skill categories and the "Also proficient in" list
+- `data/about.ts`: About highlights, headline stats and the Hero credentials line

@@ -46,10 +46,19 @@ export function CountUp({
     return () => io.disconnect();
   }, [end, duration]);
 
+  // The animated digits start at 0 in the server HTML, so screen readers
+  // and no-JS crawlers would otherwise read "0". They get the final value
+  // instead; the counting digits are visual only.
   return (
     <span ref={ref}>
-      {value}
-      {suffix}
+      <span aria-hidden="true">
+        {value}
+        {suffix}
+      </span>
+      <span className="sr-only">
+        {end}
+        {suffix}
+      </span>
     </span>
   );
 }

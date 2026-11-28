@@ -1,4 +1,4 @@
-import { skillCategories } from "@/data/skills";
+import { skillCategories, otherTools } from "@/data/skills";
 import { Reveal } from "@/components/ui/Reveal";
 
 export default function Skills() {
@@ -35,8 +35,7 @@ export default function Skills() {
         {/* Also proficient in */}
         <p className="text-muted-foreground text-sm mt-10 leading-relaxed max-w-2xl">
           <span className="text-primary font-medium">Also proficient in:</span>{" "}
-          Jupyter Notebooks, Kaggle, Google Colab, PowerShell, Bash, YAML,
-          pytest, Pandas, NumPy, Scikit-learn, and more.
+          {otherTools.join(", ")}, and more.
         </p>
       </div>
     </section>
