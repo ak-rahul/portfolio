@@ -4,8 +4,6 @@ import { useState } from "react";
 import { ExternalLink, Github, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TechTags } from "@/components/ui/TechTags";
-import { PipelineFigure } from "@/components/ui/PipelineFigure";
-import { projects } from "@/data/projects";
 import {
   Dialog,
   DialogContent,
@@ -50,13 +48,6 @@ export default function ProjectDetailsDialog({
               <p className="text-muted-foreground leading-relaxed text-sm">
                 {displayed.longDescription}
               </p>
-
-              {displayed.pipeline && (
-                <PipelineFigure
-                  steps={displayed.pipeline}
-                  figure={projects.findIndex((p) => p.id === displayed.id) + 1}
-                />
-              )}
 
               <div>
                 <h3 className="mono-label leading-normal text-muted-foreground mb-3">

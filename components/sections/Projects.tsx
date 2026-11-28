@@ -6,7 +6,6 @@ import { ExternalLink, Github, Package } from "lucide-react";
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/Reveal";
 import { TechTags } from "@/components/ui/TechTags";
-import { PipelineFigure } from "@/components/ui/PipelineFigure";
 import { projects } from "@/data/projects";
 import { Project } from "@/types";
 import { cn } from "@/lib/utils";
@@ -123,9 +122,6 @@ function ProjectCard({
         <p className="text-sm text-muted-foreground leading-relaxed mb-5">
           {project.description}
         </p>
-        {project.pipeline && (
-          <PipelineFigure steps={project.pipeline} figure={index} className="mb-5" />
-        )}
         <TechTags tech={project.tech} />
       </CardContent>
 
