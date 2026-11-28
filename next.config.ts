@@ -11,9 +11,9 @@ import type { NextConfig } from "next";
 // this whole site currently gets — not a trade worth making for a static
 // portfolio with no user-input attack surface (no forms, no reflected
 // query params, nothing user-supplied ever reaches the page). style-src
-// also keeps 'unsafe-inline': components (ScrollProgress, the nav
-// active-link indicator, Hero's mouse-parallax wash) set per-frame values
-// via inline style="", which is equally unhashable.
+// also keeps 'unsafe-inline': components (the nav's active-link underline
+// and hover highlight, the hero heading's clamp() size) set values via
+// inline style="", which is equally unhashable.
 // React's dev mode calls eval() to reconstruct component stack traces for
 // better error messages (React docs/source confirm this never happens in
 // production) — 'unsafe-eval' is scoped to `npm run dev` only so a real

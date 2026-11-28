@@ -36,7 +36,7 @@ export default function Hero() {
             </p>
           </div>
 
-          <div className="md:col-span-5 border-l border-border pl-6 md:pt-3">
+          <div className="md:col-span-5 sm:border-l sm:border-border sm:pl-6 md:pt-3">
             <p className="text-lg leading-relaxed">
               I build multi-agent AI systems in Python, mostly with{" "}
               <span className="text-primary font-medium">LangChain</span>,{" "}

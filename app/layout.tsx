@@ -128,6 +128,11 @@ export default function RootLayout({
           // no user input reaches this.
           dangerouslySetInnerHTML={{ __html: personJsonLdString }}
         />
+        {/* Without JS the IntersectionObserver in Reveal never runs, so
+            every .reveal block would stay at opacity 0. Show them as-is. */}
+        <noscript>
+          <style>{`.reveal{opacity:1;transform:none}`}</style>
+        </noscript>
       </head>
       <body className="font-sans antialiased min-h-screen bg-background text-foreground overflow-x-hidden">
         <a href="#main-content" className="skip-link">

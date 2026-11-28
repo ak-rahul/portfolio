@@ -38,7 +38,14 @@ export default function ProjectDetailsDialog({
   return (
     <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
-        className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto rounded-[var(--radius)]"
+        className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto rounded-[var(--radius)] p-5 sm:p-6 focus:outline-none"
+        // Focus the dialog itself on open rather than its first control
+        // (the close button), so a mouse click doesn't open onto a focus
+        // ring around the X. Keyboard users Tab straight into it.
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).focus();
+        }}
         onCloseAutoFocus={(e) => {
           const el = returnFocusTo?.();
           if (el) {
@@ -49,7 +56,7 @@ export default function ProjectDetailsDialog({
       >
         {displayed && (
           <>
-            <DialogHeader>
+            <DialogHeader className="pr-8">
               <DialogTitle className="font-display text-2xl text-foreground">
                 {displayed.title}
               </DialogTitle>
@@ -65,7 +72,7 @@ export default function ProjectDetailsDialog({
 
               <div>
                 <h3 className="mono-label leading-normal text-muted-foreground mb-3">
-                  Technologies Used
+                  Technologies used
                 </h3>
                 <TechTags tech={displayed.tech} />
               </div>
@@ -81,7 +88,7 @@ export default function ProjectDetailsDialog({
                   <Button variant="outline" asChild className="rounded-[var(--radius)]">
                     <a href={displayed.demo} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="h-4 w-4 mr-2" aria-hidden="true" />
-                      Live Demo
+                      Live demo
                     </a>
                   </Button>
                 )}
@@ -89,7 +96,7 @@ export default function ProjectDetailsDialog({
                   <Button variant="outline" asChild className="rounded-[var(--radius)]">
                     <a href={displayed.pypi} target="_blank" rel="noopener noreferrer">
                       <Package className="h-4 w-4 mr-2" aria-hidden="true" />
-                      PyPI Package
+                      PyPI package
                     </a>
                   </Button>
                 )}
