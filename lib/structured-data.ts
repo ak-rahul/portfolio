@@ -1,15 +1,13 @@
-const siteUrl = "https://ak-rahul.vercel.app";
-const siteDescription =
-  "Full-Stack AI Developer specializing in multi-agent architectures, LangChain, RAG systems, and production-grade agentic applications. Certified Agentic AI Developer by Ready Tensor.";
+import { site, socials } from "@/data/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "AK Rahul",
-  url: siteUrl,
-  jobTitle: "AI Developer & Agentic Systems Engineer",
-  description: siteDescription,
-  sameAs: ["https://github.com/ak-rahul", "https://www.linkedin.com/in/ak-rahul"],
+  name: site.name,
+  url: site.url,
+  jobTitle: site.role,
+  description: site.description,
+  sameAs: [socials.github.href, socials.linkedin.href],
   knowsAbout: [
     "Agentic AI",
     "Multi-Agent Systems",
@@ -21,8 +19,7 @@ const personJsonLd = {
   ],
 };
 
-/** Exact string layout.tsx renders into the JSON-LD <script> tag — shared
- *  so next.config.ts can hash this precise value for the script-src CSP
- *  directive instead of a hand-copied hash that would silently go stale
- *  the next time this content changes. */
+/** Exact string layout.tsx renders into the JSON-LD <script> tag. Kept in
+ *  its own module so there's one source of truth if it ever needs to be
+ *  hashed or reused. */
 export const personJsonLdString = JSON.stringify(personJsonLd);

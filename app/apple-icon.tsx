@@ -1,20 +1,11 @@
 import { ImageResponse } from "next/og";
+import { loadOgFont } from "@/lib/og-font";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-async function loadGoogleFont(family: string, weight: number, text: string) {
-  const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(
-    family
-  )}:wght@${weight}&text=${encodeURIComponent(text)}`;
-  const css = await fetch(cssUrl).then((r) => r.text());
-  const match = css.match(/src: url\(([^)]+)\)/);
-  if (!match) throw new Error(`Could not resolve font URL for ${family}`);
-  return fetch(match[1]).then((r) => r.arrayBuffer());
-}
-
 export default async function AppleIcon() {
-  const font = await loadGoogleFont("Newsreader", 700, "A");
+  const font = await loadOgFont("newsreader-latin-700-normal.woff");
 
   return new ImageResponse(
     (

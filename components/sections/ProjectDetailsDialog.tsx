@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Github, Package } from "lucide-react";
+import { ExternalLink, Github, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { TechTags } from "@/components/ui/TechTags";
 import {
   Dialog,
   DialogContent,
@@ -16,9 +16,14 @@ import { Project } from "@/types";
 export default function ProjectDetailsDialog({
   project,
   onClose,
+  returnFocusTo,
 }: {
   project: Project | null;
   onClose: () => void;
+  /** The control that opened the dialog. Radix only restores focus on its
+   *  own <DialogTrigger>, and this dialog is opened from plain buttons, so
+   *  without this keyboard focus fell back to the top of the page. */
+  returnFocusTo?: () => HTMLElement | null;
 }) {
   // Keep the last project rendered through the dialog's ~200ms close
   // animation — nulling `project` immediately on close would blank the
@@ -32,10 +37,26 @@ export default function ProjectDetailsDialog({
 
   return (
     <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto rounded-[var(--radius)]">
+      <DialogContent
+        className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto rounded-[var(--radius)] p-5 sm:p-6 focus:outline-none"
+        // Focus the dialog itself on open rather than its first control
+        // (the close button), so a mouse click doesn't open onto a focus
+        // ring around the X. Keyboard users Tab straight into it.
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).focus();
+        }}
+        onCloseAutoFocus={(e) => {
+          const el = returnFocusTo?.();
+          if (el) {
+            e.preventDefault();
+            el.focus();
+          }
+        }}
+      >
         {displayed && (
           <>
-            <DialogHeader>
+            <DialogHeader className="pr-8">
               <DialogTitle className="font-display text-2xl text-foreground">
                 {displayed.title}
               </DialogTitle>
@@ -50,34 +71,32 @@ export default function ProjectDetailsDialog({
               </p>
 
               <div>
-                <h4 className="mono-label text-muted-foreground mb-3">
-                  Technologies Used
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {displayed.tech.map((tech: string) => (
-                    <Badge
-                      key={tech}
-                      variant="outline"
-                      className="rounded-[var(--radius)] text-xs"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+                <h3 className="mono-label leading-normal text-muted-foreground mb-3">
+                  Technologies used
+                </h3>
+                <TechTags tech={displayed.tech} />
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button asChild className="rounded-[var(--radius)]">
                   <a href={displayed.github} target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4 mr-2" />
+                    <Github className="h-4 w-4 mr-2" aria-hidden="true" />
                     View on GitHub
                   </a>
                 </Button>
+                {displayed.demo && (
+                  <Button variant="outline" asChild className="rounded-[var(--radius)]">
+                    <a href={displayed.demo} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="h-4 w-4 mr-2" aria-hidden="true" />
+                      Live demo
+                    </a>
+                  </Button>
+                )}
                 {displayed.pypi && (
                   <Button variant="outline" asChild className="rounded-[var(--radius)]">
                     <a href={displayed.pypi} target="_blank" rel="noopener noreferrer">
-                      <Package className="h-4 w-4 mr-2" />
-                      PyPI Package
+                      <Package className="h-4 w-4 mr-2" aria-hidden="true" />
+                      PyPI package
                     </a>
                   </Button>
                 )}

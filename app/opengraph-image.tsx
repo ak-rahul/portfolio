@@ -1,28 +1,19 @@
 import { ImageResponse } from "next/og";
+import { loadOgFont } from "@/lib/og-font";
+import { site } from "@/data/site";
 
-export const alt = "AK Rahul — AI Developer & Agentic Systems Engineer";
+export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function loadGoogleFont(family: string, weight: number, text: string) {
-  const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(
-    family
-  )}:wght@${weight}&text=${encodeURIComponent(text)}`;
-  const css = await fetch(cssUrl).then((r) => r.text());
-  const match = css.match(/src: url\(([^)]+)\)/);
-  if (!match) throw new Error(`Could not resolve font URL for ${family}`);
-  return fetch(match[1]).then((r) => r.arrayBuffer());
-}
-
-const EYEBROW_TEXT = "AVAILABLE FOR NEW PROJECTS";
-const TAGS_TEXT = "LangChain · RAG · Multi-Agent Systems";
+const EYEBROW_TEXT = site.availability.toUpperCase();
 
 export default async function Image() {
-  const name = "AK Rahul";
+  const name = site.name;
   const [displayFont, roleFont, labelFont] = await Promise.all([
-    loadGoogleFont("Newsreader", 700, name),
-    loadGoogleFont("Newsreader", 500, "AI Developer & Agentic Systems Engineer"),
-    loadGoogleFont("IBM Plex Sans", 600, EYEBROW_TEXT + TAGS_TEXT),
+    loadOgFont("newsreader-latin-700-normal.woff"),
+    loadOgFont("newsreader-latin-500-italic.woff"),
+    loadOgFont("ibm-plex-sans-latin-600-normal.woff"),
   ]);
 
   return new ImageResponse(
@@ -76,7 +67,7 @@ export default async function Image() {
             marginBottom: 48,
           }}
         >
-          AI Developer &amp; Agentic Systems Engineer
+          {site.role}
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 24, color: "#3C4F35", fontWeight: 600 }}>

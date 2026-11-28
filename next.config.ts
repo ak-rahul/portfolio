@@ -11,9 +11,9 @@ import type { NextConfig } from "next";
 // this whole site currently gets — not a trade worth making for a static
 // portfolio with no user-input attack surface (no forms, no reflected
 // query params, nothing user-supplied ever reaches the page). style-src
-// also keeps 'unsafe-inline': components (ScrollProgress, the nav
-// active-link indicator, Hero's mouse-parallax wash) set per-frame values
-// via inline style="", which is equally unhashable.
+// also keeps 'unsafe-inline': components (the nav's active-link underline
+// and hover highlight, the hero heading's clamp() size) set values via
+// inline style="", which is equally unhashable.
 // React's dev mode calls eval() to reconstruct component stack traces for
 // better error messages (React docs/source confirm this never happens in
 // production) — 'unsafe-eval' is scoped to `npm run dev` only so a real
@@ -43,7 +43,15 @@ const nextConfig: NextConfig = {
       headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "X-Frame-Options", value: "DENY" },
-        { key: "X-XSS-Protection", value: "1; mode=block" },
+        // "0" disables legacy browsers' XSS auditor, which could itself be
+        // abused to selectively block scripts; CSP is the real protection.
+        // OWASP recommends 0 over the old "1; mode=block".
+        { key: "X-XSS-Protection", value: "0" },
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains",
+        },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         {
           key: "Permissions-Policy",

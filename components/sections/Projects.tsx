@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Github, Package } from "lucide-react";
+import { ExternalLink, Github, Package } from "lucide-react";
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading, SubHeading, Ledger, LedgerRow, RowTitle, RowText } from "@/components/ui/Section";
+import { TechTags } from "@/components/ui/TechTags";
 import { projects } from "@/data/projects";
 import { Project } from "@/types";
 import { cn } from "@/lib/utils";
@@ -19,18 +21,6 @@ function ProjectIndex({ index, className }: { index: number; className?: string 
     <span className={cn("mono-label text-muted-foreground", className)}>
       {String(index).padStart(2, "0")}
     </span>
-  );
-}
-
-function TechTags({ tech, className }: { tech: string[]; className?: string }) {
-  return (
-    <div className={cn("flex flex-wrap gap-x-3 gap-y-2", className)}>
-      {tech.map((t) => (
-        <span key={t} className="tag-underline">
-          {t}
-        </span>
-      ))}
-    </div>
   );
 }
 
@@ -52,25 +42,38 @@ function ProjectActions({
         href={project.github}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={(e) => e.stopPropagation()}
+        aria-label={`${project.title} source code on GitHub`}
         className={actionLinkClass}
       >
-        <Github className="h-3.5 w-3.5" />
-        Code
+        <Github className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="link-grow">Code</span>
       </a>
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} live demo`}
+          className={actionLinkClass}
+        >
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="link-grow">Live</span>
+        </a>
+      )}
       {project.pypi && (
         <a
           href={project.pypi}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
+          aria-label={`${project.title} on PyPI`}
           className={actionLinkClass}
         >
-          <Package className="h-3.5 w-3.5" />
-          PyPI
+          <Package className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="link-grow">PyPI</span>
         </a>
       )}
       <button
+        type="button"
         onClick={onClick}
         className={cn(
           "group text-xs font-medium text-muted-foreground hover:text-primary transition-colors duration-150",
@@ -79,7 +82,10 @@ function ProjectActions({
         aria-label={`View details for ${project.title}`}
       >
         Details{" "}
-        <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+        <span
+          aria-hidden="true"
+          className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover/row:translate-x-1 group-hover/card:translate-x-1"
+        >
           &rarr;
         </span>
       </button>
@@ -97,26 +103,18 @@ function ProjectCard({
   onClick: () => void;
 }) {
   return (
-    <Card className="card-lift h-full flex flex-col">
-      {/* Header — oversized faint numeral gives the spotlight cards editorial
-          weight; the small mono ProjectIndex stays reserved for the compact
-          "More Work" rows below, where this scale wouldn't fit. */}
-      <CardHeader className="pb-0">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="font-display font-semibold text-foreground text-xl sm:text-2xl leading-tight">
+    <Card className="group/card card-lift h-full flex flex-col">
+      <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
+        <div className="flex items-start gap-3">
+          <ProjectIndex index={index} className="pt-1.5" />
+          <h3 className="font-display font-semibold text-foreground text-xl sm:text-2xl leading-tight transition-colors duration-200 group-hover/card:text-primary">
             {project.title}
           </h3>
-          <span
-            className="font-display font-semibold text-primary/10 text-6xl sm:text-7xl leading-none shrink-0"
-            aria-hidden="true"
-          >
-            {String(index).padStart(2, "0")}
-          </span>
         </div>
       </CardHeader>
 
       {/* Description + tags */}
-      <CardContent className="flex-1 pt-3">
+      <CardContent className="flex-1 px-5 pt-3 pb-5 sm:px-6 sm:pb-6">
         <p className="text-sm text-muted-foreground leading-relaxed mb-5">
           {project.description}
         </p>
@@ -124,7 +122,7 @@ function ProjectCard({
       </CardContent>
 
       {/* Footer actions */}
-      <CardFooter className="gap-4 pt-4 border-t border-border">
+      <CardFooter className="flex-wrap gap-x-4 gap-y-2 px-5 py-4 sm:px-6 border-t border-border">
         <ProjectActions project={project} onClick={onClick} detailsClassName="ml-auto" />
       </CardFooter>
     </Card>
@@ -141,31 +139,19 @@ function ProjectRow({
   onClick: () => void;
 }) {
   return (
-    <div className="row-hover p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
-      <div className="flex-1 min-w-0">
-        <div className="flex items-start gap-3">
-          <ProjectIndex index={index} className="pt-0.5" />
-          <div className="min-w-0">
-            <h3 className="font-display font-semibold text-foreground text-base leading-tight">
-              {project.title}
-            </h3>
-            <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-              {project.description}
-            </p>
-            <TechTags tech={project.tech} className="mt-3" />
-          </div>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4 pl-8 sm:pl-0 shrink-0">
-        <ProjectActions project={project} onClick={onClick} />
-      </div>
-    </div>
+    <LedgerRow
+      label={String(index).padStart(2, "0")}
+      aside={<ProjectActions project={project} onClick={onClick} />}
+    >
+      <RowTitle>{project.title}</RowTitle>
+      <RowText>{project.description}</RowText>
+      <TechTags tech={project.tech} className="mt-3" />
+    </LedgerRow>
   );
 }
 
-const spotlight = projects.slice(0, 2);
-const rest = projects.slice(2);
+const spotlight = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -173,7 +159,10 @@ export default function Projects() {
   // click, then stays mounted for the rest of the session — see the
   // dynamic() import above.
   const [dialogMounted, setDialogMounted] = useState(false);
+  // Remember which control opened the dialog so focus can go back to it.
+  const openerRef = useRef<HTMLElement | null>(null);
   const openDetails = (project: Project) => {
+    openerRef.current = document.activeElement as HTMLElement | null;
     setDialogMounted(true);
     setSelected(project);
   };
@@ -181,14 +170,9 @@ export default function Projects() {
   return (
     <section id="projects" className="px-5 sm:px-8 section-rule">
       <div className="max-w-6xl mx-auto">
-        <Reveal className="mb-10">
-          <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl">
-            Featured Projects
-          </h2>
-          <span className="rule-draw" aria-hidden="true" />
-        </Reveal>
+        <SectionHeading>Projects</SectionHeading>
 
-        {/* Spotlight: the two most substantial projects */}
+        {/* Spotlight: projects marked `featured` in data/projects.ts */}
         <Reveal className="grid sm:grid-cols-2 gap-5">
           {spotlight.map((project, i) => (
             <ProjectCard
@@ -200,11 +184,9 @@ export default function Projects() {
           ))}
         </Reveal>
 
-        {/* Rest: compact list, same hairline-divider vocabulary as About's highlights */}
-        <p className="mono-label text-muted-foreground mt-14 mb-4">
-          More Work
-        </p>
-        <Reveal className="bordered-grid grid-cols-1">
+        {/* Rest: the same ledger rows as About, Skills and Contact */}
+        <SubHeading className="mt-16">More work</SubHeading>
+        <Ledger>
           {rest.map((project, i) => (
             <ProjectRow
               key={project.id}
@@ -213,11 +195,15 @@ export default function Projects() {
               onClick={() => openDetails(project)}
             />
           ))}
-        </Reveal>
+        </Ledger>
       </div>
 
       {dialogMounted && (
-        <ProjectDetailsDialog project={selected} onClose={() => setSelected(null)} />
+        <ProjectDetailsDialog
+          project={selected}
+          onClose={() => setSelected(null)}
+          returnFocusTo={() => openerRef.current}
+        />
       )}
     </section>
   );

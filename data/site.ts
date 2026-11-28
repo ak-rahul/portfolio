@@ -1,0 +1,26 @@
+/** Site-wide identity and links: the one place to change the URL, name,
+ *  tagline or a social handle. Read by metadata (layout, sitemap, robots,
+ *  manifest, JSON-LD) and by the Hero/Footer/Contact UI. */
+export const site = {
+  url: "https://ak-rahul.vercel.app",
+  name: "AK Rahul",
+  role: "AI Developer & Agentic Systems Engineer",
+  title: "AK Rahul — AI Developer & Agentic Systems Engineer",
+  description:
+    "Full-Stack AI Developer building multi-agent systems with LangChain, LangGraph and RAG. Certified Agentic AI Developer (Ready Tensor).",
+  /** Hero + OG image eyebrow. */
+  availability: "Available for new projects",
+} as const;
+
+export const socials = {
+  github: {
+    label: "GitHub",
+    handle: "@ak-rahul",
+    href: "https://github.com/ak-rahul",
+  },
+  linkedin: {
+    label: "LinkedIn",
+    handle: "ak-rahul",
+    href: "https://www.linkedin.com/in/ak-rahul",
+  },
+} as const;
