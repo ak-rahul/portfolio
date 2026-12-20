@@ -1,11 +1,13 @@
-"use client";
-
-import { ArrowUp } from "lucide-react";
-import { scrollToTop } from "@/lib/utils";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { site } from "@/data/site";
 
 /** One slim line under Contact. Contact already carries the links, so
- *  the footer doesn't repeat them. */
+ *  the footer doesn't repeat them.
+ *
+ *  A server component on purpose: the page is prerendered, so the year is
+ *  the build's year. Computed in a client component it re-ran on hydration
+ *  and, once the calendar year changed after a deploy, the text no longer
+ *  matched the HTML (React error #418). It updates on the next deploy. */
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -15,18 +17,7 @@ export default function Footer() {
         <p className="text-sm text-muted-foreground">
           © {year} {site.name}
         </p>
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="group flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors duration-150"
-        >
-          <ArrowUp
-            className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
-          Back to top
-        </button>
+        <BackToTop />
       </div>
     </footer>
   );

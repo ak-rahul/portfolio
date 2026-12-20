@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { ExternalLink, Github, Package } from "lucide-react";
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,10 +10,23 @@ import { projects } from "@/data/projects";
 import { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
-// Radix Dialog + its content only matter once a visitor actually clicks
-// "Details" — lazy-loaded so that chunk isn't part of the bundle every
-// visitor pays for on first load, most of whom never open it.
-const ProjectDetailsDialog = dynamic(() => import("./ProjectDetailsDialog"));
+// Radix Dialog + its content only matter once a visitor opens "Details", so
+// that chunk isn't in the first-load bundle. It is fetched on intent (pointer
+// over, or focus on, a "Details" button), so it's usually there by the click.
+//
+// One shared import() rather than next/dynamic: next/dynamic needs the
+// import() inline in its call, and Turbopack gives each import() site its
+// own tiny loader chunk, so a separate preload call warmed the wrong one and
+// the click still paid a round trip. Its Suspense boundary also held the
+// dialog back ~300ms after the chunk arrived. Keeping the loaded component
+// in state avoids both: once loaded, the dialog opens on the click's frame.
+type DialogComponent = typeof import("./ProjectDetailsDialog").default;
+let dialogChunk: Promise<DialogComponent> | null = null;
+const loadDialog = () =>
+  (dialogChunk ??= import("./ProjectDetailsDialog").then((m) => m.default));
+const preloadDialog = () => {
+  void loadDialog();
+};
 
 function ProjectIndex({ index, className }: { index: number; className?: string }) {
   return (
@@ -75,6 +87,8 @@ function ProjectActions({
       <button
         type="button"
         onClick={onClick}
+        onPointerEnter={preloadDialog}
+        onFocus={preloadDialog}
         className={cn(
           "group text-xs font-medium text-muted-foreground hover:text-primary transition-colors duration-150",
           detailsClassName
@@ -155,16 +169,24 @@ const rest = projects.filter((p) => !p.featured);
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
-  // The dialog (and its Radix chunk) only mounts after the first "Details"
-  // click, then stays mounted for the rest of the session — see the
-  // dynamic() import above.
-  const [dialogMounted, setDialogMounted] = useState(false);
+  // The dialog mounts once its chunk has loaded after the first "Details"
+  // click, then stays mounted for the rest of the session (see loadDialog).
+  const [ProjectDetailsDialog, setDialog] = useState<DialogComponent | null>(null);
   // Remember which control opened the dialog so focus can go back to it.
   const openerRef = useRef<HTMLElement | null>(null);
   const openDetails = (project: Project) => {
     openerRef.current = document.activeElement as HTMLElement | null;
-    setDialogMounted(true);
     setSelected(project);
+    if (!ProjectDetailsDialog) {
+      // A failed fetch (offline) clears the cache so the next click retries.
+      loadDialog().then(
+        (Dialog) => setDialog(() => Dialog),
+        () => {
+          dialogChunk = null;
+          setSelected(null);
+        }
+      );
+    }
   };
 
   return (
@@ -198,7 +220,7 @@ export default function Projects() {
         </Ledger>
       </div>
 
-      {dialogMounted && (
+      {ProjectDetailsDialog && (
         <ProjectDetailsDialog
           project={selected}
           onClose={() => setSelected(null)}

@@ -36,6 +36,9 @@ export default function Navigation() {
     }
 
     const onScroll = () => setScrolled(window.scrollY > 20);
+    // Once now too: a reload keeps the scroll position, and the bar should
+    // show its hairline before the first scroll event.
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const sections = navItems

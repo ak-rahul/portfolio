@@ -1,4 +1,4 @@
-import { skillCategories, otherTools } from "@/data/skills";
+import { skillCategories } from "@/data/skills";
 import { SectionHeading, Ledger, LedgerRow } from "@/components/ui/Section";
 
 export default function Skills() {
@@ -20,11 +20,6 @@ export default function Skills() {
             </LedgerRow>
           ))}
         </Ledger>
-
-        <p className="text-muted-foreground text-sm mt-8 leading-relaxed max-w-2xl">
-          <span className="text-foreground font-medium">Also used:</span>{" "}
-          {otherTools.join(", ")}.
-        </p>
       </div>
     </section>
   );

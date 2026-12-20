@@ -38,7 +38,7 @@ export default function ProjectDetailsDialog({
   return (
     <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
-        className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto rounded-[var(--radius)] p-5 sm:p-6 focus:outline-none"
+        className="max-w-2xl w-[90vw] max-h-[85vh] overflow-y-auto p-5 sm:p-6 focus:outline-none"
         // Focus the dialog itself on open rather than its first control
         // (the close button), so a mouse click doesn't open onto a focus
         // ring around the X. Keyboard users Tab straight into it.

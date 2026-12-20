@@ -9,7 +9,7 @@ export const skillCategories = [
   },
   {
     name: "Machine Learning",
-    skills: ["PyTorch", "HuggingFace Transformers", "Scikit-learn", "XGBoost", "LightGBM"],
+    skills: ["PyTorch", "HuggingFace Transformers", "Scikit-learn", "XGBoost", "LightGBM", "Pandas", "NumPy"],
   },
   {
     name: "Web Technologies",
@@ -17,23 +17,10 @@ export const skillCategories = [
   },
   {
     name: "DevOps & Cloud",
-    skills: ["Docker", "GitHub Actions", "Git", "CI/CD"],
+    skills: ["Docker", "GitHub Actions", "Git", "CI/CD", "pytest"],
   },
   {
     name: "Databases",
     skills: ["MongoDB", "Supabase", "Firebase", "Vector DBs"],
   },
-];
-
-/** Tools listed in the one-line "Also proficient in" note under the grid. */
-export const otherTools = [
-  "Jupyter Notebooks",
-  "Kaggle",
-  "Google Colab",
-  "PowerShell",
-  "Bash",
-  "YAML",
-  "pytest",
-  "Pandas",
-  "NumPy",
 ];

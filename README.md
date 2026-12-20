@@ -7,7 +7,7 @@ Personal portfolio site for AK Rahul — AI Developer & Agentic Systems Engineer
 - **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) components
 - **Motion**: native scrolling, a single fade-in per section via `IntersectionObserver`, no animation libraries
-- **Fonts**: Newsreader (display), IBM Plex Sans (body), IBM Plex Mono (labels), via `next/font/google`
+- **Fonts**: Newsreader (display), IBM Plex Sans (body), IBM Plex Mono (labels), self-hosted in `app/fonts/` via `next/font/local`
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Language**: TypeScript
 
@@ -46,5 +46,5 @@ All displayed content lives in `data/`. Update these files, not the section comp
 
 - `data/site.ts`: site URL, name, role, description and social links (also feeds metadata, sitemap, robots, manifest and JSON-LD)
 - `data/projects.ts`: projects in display order. `featured: true` puts a project in the two large spotlight cards; add `demo` or `pypi` URLs to show those links
-- `data/skills.ts`: skill categories and the "Also proficient in" list
-- `data/about.ts`: About highlights, headline stats and the Hero credentials line
+- `data/skills.ts`: skill categories
+- `data/about.ts`: experience, education and the Hero credentials line

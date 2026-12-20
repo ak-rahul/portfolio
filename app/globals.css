@@ -184,9 +184,8 @@
 }
 
 /* ─── Utility: section header rule ───
-   Owns this section's vertical rhythm too, not just the divider — every
-   section that uses this border pairs it with the same py-24/sm:py-28,
-   so the padding belongs here rather than repeated in 4 component files. */
+   Owns each section's vertical rhythm too, not just the divider, so no
+   section adds its own py-*. */
 .section-rule {
   border-top: 1px solid var(--color-border);
   padding-block: 4.5rem;
@@ -358,7 +357,7 @@ section {
   min-height: 0;
 }
 
-/* ─── Card hover (projects, contact tiles) ───
+/* ─── Card hover (the two featured project cards) ───
    Just the border warming to the accent. No lift, no shadow. */
 .card-lift {
   transition: border-color 240ms var(--ease-glide);

@@ -8,14 +8,15 @@ import { site } from "@/data/site";
 // of next/font/google, so dev and build never depend on reaching
 // fonts.googleapis.com. A flaky connection used to drop every face to the
 // fallback font for the whole dev session.
+//
+// Only the faces the page renders: next/font preloads every file listed
+// here, so an unused weight is a wasted download on every visit. Add a
+// weight back (file + entry) before using it in a class.
 const newsreader = localFont({
   src: [
     { path: "./fonts/newsreader-latin-500-normal.woff2", weight: "500", style: "normal" },
     { path: "./fonts/newsreader-latin-500-italic.woff2", weight: "500", style: "italic" },
     { path: "./fonts/newsreader-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/newsreader-latin-600-italic.woff2", weight: "600", style: "italic" },
-    { path: "./fonts/newsreader-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/newsreader-latin-700-italic.woff2", weight: "700", style: "italic" },
   ],
   variable: "--font-newsreader",
   display: "swap",
@@ -26,8 +27,6 @@ const ibmPlexSans = localFont({
   src: [
     { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
     { path: "./fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-ibm-plex-sans",
   display: "swap",
@@ -38,7 +37,6 @@ const ibmPlexMono = localFont({
   src: [
     { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
     { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ibm-plex-mono-latin-600-normal.woff2", weight: "600", style: "normal" },
   ],
   variable: "--font-ibm-plex-mono",
   display: "swap",
