@@ -318,6 +318,18 @@ section {
   transform: none;
 }
 
+/* ─── Project dialog loading placeholder ───
+   Waits 150ms before fading in, so it only appears when the dialog's chunk
+   is slow to arrive; on a normal connection the real dialog opens first. */
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+.dialog-skeleton {
+  animation: skeleton-in 200ms ease 150ms both;
+}
+
 /* ─── Nav active-section indicator (sliding underline) ───
    Positioned/sized via `transform: translateX() scaleX()` on a fixed
    1px-wide base, driven from Navigation.tsx's `left`/`width` state — not

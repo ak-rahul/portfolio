@@ -61,6 +61,7 @@ export function LedgerRow({
   return href ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={rowClass}>
       {body}
+      <span className="sr-only"> (opens in new tab)</span>
     </a>
   ) : (
     <div className={rowClass}>{body}</div>

@@ -23,6 +23,7 @@ export function SocialLinks({ className }: { className?: string }) {
         >
           <Icon className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
           <span className="link-grow">{label}</span>
+          <span className="sr-only"> (opens in new tab)</span>
         </a>
       ))}
     </div>
